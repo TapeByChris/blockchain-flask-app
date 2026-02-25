@@ -1,0 +1,541 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Unused terminals:
+
+    PROOF
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> statement_list
+Rule 2     statement_list -> statement
+Rule 3     statement_list -> statement_list statement
+Rule 4     statement -> block_stmt
+Rule 5     statement -> add_stmt
+Rule 6     statement -> print_stmt
+Rule 7     statement -> mine_stmt
+Rule 8     statement -> export_stmt
+Rule 9     statement -> run_stmt
+Rule 10    block_stmt -> BLOCK LBRACE attr_list RBRACE
+Rule 11    add_stmt -> ADD LBRACE key_value_list RBRACE
+Rule 12    print_stmt -> PRINT
+Rule 13    mine_stmt -> MINE
+Rule 14    export_stmt -> EXPORT STRING
+Rule 15    run_stmt -> RUN
+Rule 16    attr_list -> attr
+Rule 17    attr_list -> attr_list COMMA attr
+Rule 18    attr -> ID COLON value
+Rule 19    key_value_list -> key_value
+Rule 20    key_value_list -> key_value_list COMMA key_value
+Rule 21    key_value -> STRING COLON value
+Rule 22    value -> STRING
+Rule 23    value -> NUMBER
+Rule 24    value -> LBRACE key_value_list RBRACE
+
+Terminals, with rules where they appear
+
+ADD                  : 11
+BLOCK                : 10
+COLON                : 18 21
+COMMA                : 17 20
+EXPORT               : 14
+ID                   : 18
+LBRACE               : 10 11 24
+MINE                 : 13
+NUMBER               : 23
+PRINT                : 12
+PROOF                : 
+RBRACE               : 10 11 24
+RUN                  : 15
+STRING               : 14 21 22
+error                : 
+
+Nonterminals, with rules where they appear
+
+add_stmt             : 5
+attr                 : 16 17
+attr_list            : 10 17
+block_stmt           : 4
+export_stmt          : 8
+key_value            : 19 20
+key_value_list       : 11 20 24
+mine_stmt            : 7
+print_stmt           : 6
+program              : 0
+run_stmt             : 9
+statement            : 2 3
+statement_list       : 1 3
+value                : 18 21
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . statement_list
+    (2) statement_list -> . statement
+    (3) statement_list -> . statement_list statement
+    (4) statement -> . block_stmt
+    (5) statement -> . add_stmt
+    (6) statement -> . print_stmt
+    (7) statement -> . mine_stmt
+    (8) statement -> . export_stmt
+    (9) statement -> . run_stmt
+    (10) block_stmt -> . BLOCK LBRACE attr_list RBRACE
+    (11) add_stmt -> . ADD LBRACE key_value_list RBRACE
+    (12) print_stmt -> . PRINT
+    (13) mine_stmt -> . MINE
+    (14) export_stmt -> . EXPORT STRING
+    (15) run_stmt -> . RUN
+
+    BLOCK           shift and go to state 10
+    ADD             shift and go to state 11
+    PRINT           shift and go to state 12
+    MINE            shift and go to state 13
+    EXPORT          shift and go to state 14
+    RUN             shift and go to state 15
+
+    program                        shift and go to state 1
+    statement_list                 shift and go to state 2
+    statement                      shift and go to state 3
+    block_stmt                     shift and go to state 4
+    add_stmt                       shift and go to state 5
+    print_stmt                     shift and go to state 6
+    mine_stmt                      shift and go to state 7
+    export_stmt                    shift and go to state 8
+    run_stmt                       shift and go to state 9
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> statement_list .
+    (3) statement_list -> statement_list . statement
+    (4) statement -> . block_stmt
+    (5) statement -> . add_stmt
+    (6) statement -> . print_stmt
+    (7) statement -> . mine_stmt
+    (8) statement -> . export_stmt
+    (9) statement -> . run_stmt
+    (10) block_stmt -> . BLOCK LBRACE attr_list RBRACE
+    (11) add_stmt -> . ADD LBRACE key_value_list RBRACE
+    (12) print_stmt -> . PRINT
+    (13) mine_stmt -> . MINE
+    (14) export_stmt -> . EXPORT STRING
+    (15) run_stmt -> . RUN
+
+    $end            reduce using rule 1 (program -> statement_list .)
+    BLOCK           shift and go to state 10
+    ADD             shift and go to state 11
+    PRINT           shift and go to state 12
+    MINE            shift and go to state 13
+    EXPORT          shift and go to state 14
+    RUN             shift and go to state 15
+
+    statement                      shift and go to state 16
+    block_stmt                     shift and go to state 4
+    add_stmt                       shift and go to state 5
+    print_stmt                     shift and go to state 6
+    mine_stmt                      shift and go to state 7
+    export_stmt                    shift and go to state 8
+    run_stmt                       shift and go to state 9
+
+state 3
+
+    (2) statement_list -> statement .
+
+    BLOCK           reduce using rule 2 (statement_list -> statement .)
+    ADD             reduce using rule 2 (statement_list -> statement .)
+    PRINT           reduce using rule 2 (statement_list -> statement .)
+    MINE            reduce using rule 2 (statement_list -> statement .)
+    EXPORT          reduce using rule 2 (statement_list -> statement .)
+    RUN             reduce using rule 2 (statement_list -> statement .)
+    $end            reduce using rule 2 (statement_list -> statement .)
+
+
+state 4
+
+    (4) statement -> block_stmt .
+
+    BLOCK           reduce using rule 4 (statement -> block_stmt .)
+    ADD             reduce using rule 4 (statement -> block_stmt .)
+    PRINT           reduce using rule 4 (statement -> block_stmt .)
+    MINE            reduce using rule 4 (statement -> block_stmt .)
+    EXPORT          reduce using rule 4 (statement -> block_stmt .)
+    RUN             reduce using rule 4 (statement -> block_stmt .)
+    $end            reduce using rule 4 (statement -> block_stmt .)
+
+
+state 5
+
+    (5) statement -> add_stmt .
+
+    BLOCK           reduce using rule 5 (statement -> add_stmt .)
+    ADD             reduce using rule 5 (statement -> add_stmt .)
+    PRINT           reduce using rule 5 (statement -> add_stmt .)
+    MINE            reduce using rule 5 (statement -> add_stmt .)
+    EXPORT          reduce using rule 5 (statement -> add_stmt .)
+    RUN             reduce using rule 5 (statement -> add_stmt .)
+    $end            reduce using rule 5 (statement -> add_stmt .)
+
+
+state 6
+
+    (6) statement -> print_stmt .
+
+    BLOCK           reduce using rule 6 (statement -> print_stmt .)
+    ADD             reduce using rule 6 (statement -> print_stmt .)
+    PRINT           reduce using rule 6 (statement -> print_stmt .)
+    MINE            reduce using rule 6 (statement -> print_stmt .)
+    EXPORT          reduce using rule 6 (statement -> print_stmt .)
+    RUN             reduce using rule 6 (statement -> print_stmt .)
+    $end            reduce using rule 6 (statement -> print_stmt .)
+
+
+state 7
+
+    (7) statement -> mine_stmt .
+
+    BLOCK           reduce using rule 7 (statement -> mine_stmt .)
+    ADD             reduce using rule 7 (statement -> mine_stmt .)
+    PRINT           reduce using rule 7 (statement -> mine_stmt .)
+    MINE            reduce using rule 7 (statement -> mine_stmt .)
+    EXPORT          reduce using rule 7 (statement -> mine_stmt .)
+    RUN             reduce using rule 7 (statement -> mine_stmt .)
+    $end            reduce using rule 7 (statement -> mine_stmt .)
+
+
+state 8
+
+    (8) statement -> export_stmt .
+
+    BLOCK           reduce using rule 8 (statement -> export_stmt .)
+    ADD             reduce using rule 8 (statement -> export_stmt .)
+    PRINT           reduce using rule 8 (statement -> export_stmt .)
+    MINE            reduce using rule 8 (statement -> export_stmt .)
+    EXPORT          reduce using rule 8 (statement -> export_stmt .)
+    RUN             reduce using rule 8 (statement -> export_stmt .)
+    $end            reduce using rule 8 (statement -> export_stmt .)
+
+
+state 9
+
+    (9) statement -> run_stmt .
+
+    BLOCK           reduce using rule 9 (statement -> run_stmt .)
+    ADD             reduce using rule 9 (statement -> run_stmt .)
+    PRINT           reduce using rule 9 (statement -> run_stmt .)
+    MINE            reduce using rule 9 (statement -> run_stmt .)
+    EXPORT          reduce using rule 9 (statement -> run_stmt .)
+    RUN             reduce using rule 9 (statement -> run_stmt .)
+    $end            reduce using rule 9 (statement -> run_stmt .)
+
+
+state 10
+
+    (10) block_stmt -> BLOCK . LBRACE attr_list RBRACE
+
+    LBRACE          shift and go to state 17
+
+
+state 11
+
+    (11) add_stmt -> ADD . LBRACE key_value_list RBRACE
+
+    LBRACE          shift and go to state 18
+
+
+state 12
+
+    (12) print_stmt -> PRINT .
+
+    BLOCK           reduce using rule 12 (print_stmt -> PRINT .)
+    ADD             reduce using rule 12 (print_stmt -> PRINT .)
+    PRINT           reduce using rule 12 (print_stmt -> PRINT .)
+    MINE            reduce using rule 12 (print_stmt -> PRINT .)
+    EXPORT          reduce using rule 12 (print_stmt -> PRINT .)
+    RUN             reduce using rule 12 (print_stmt -> PRINT .)
+    $end            reduce using rule 12 (print_stmt -> PRINT .)
+
+
+state 13
+
+    (13) mine_stmt -> MINE .
+
+    BLOCK           reduce using rule 13 (mine_stmt -> MINE .)
+    ADD             reduce using rule 13 (mine_stmt -> MINE .)
+    PRINT           reduce using rule 13 (mine_stmt -> MINE .)
+    MINE            reduce using rule 13 (mine_stmt -> MINE .)
+    EXPORT          reduce using rule 13 (mine_stmt -> MINE .)
+    RUN             reduce using rule 13 (mine_stmt -> MINE .)
+    $end            reduce using rule 13 (mine_stmt -> MINE .)
+
+
+state 14
+
+    (14) export_stmt -> EXPORT . STRING
+
+    STRING          shift and go to state 19
+
+
+state 15
+
+    (15) run_stmt -> RUN .
+
+    BLOCK           reduce using rule 15 (run_stmt -> RUN .)
+    ADD             reduce using rule 15 (run_stmt -> RUN .)
+    PRINT           reduce using rule 15 (run_stmt -> RUN .)
+    MINE            reduce using rule 15 (run_stmt -> RUN .)
+    EXPORT          reduce using rule 15 (run_stmt -> RUN .)
+    RUN             reduce using rule 15 (run_stmt -> RUN .)
+    $end            reduce using rule 15 (run_stmt -> RUN .)
+
+
+state 16
+
+    (3) statement_list -> statement_list statement .
+
+    BLOCK           reduce using rule 3 (statement_list -> statement_list statement .)
+    ADD             reduce using rule 3 (statement_list -> statement_list statement .)
+    PRINT           reduce using rule 3 (statement_list -> statement_list statement .)
+    MINE            reduce using rule 3 (statement_list -> statement_list statement .)
+    EXPORT          reduce using rule 3 (statement_list -> statement_list statement .)
+    RUN             reduce using rule 3 (statement_list -> statement_list statement .)
+    $end            reduce using rule 3 (statement_list -> statement_list statement .)
+
+
+state 17
+
+    (10) block_stmt -> BLOCK LBRACE . attr_list RBRACE
+    (16) attr_list -> . attr
+    (17) attr_list -> . attr_list COMMA attr
+    (18) attr -> . ID COLON value
+
+    ID              shift and go to state 22
+
+    attr_list                      shift and go to state 20
+    attr                           shift and go to state 21
+
+state 18
+
+    (11) add_stmt -> ADD LBRACE . key_value_list RBRACE
+    (19) key_value_list -> . key_value
+    (20) key_value_list -> . key_value_list COMMA key_value
+    (21) key_value -> . STRING COLON value
+
+    STRING          shift and go to state 25
+
+    key_value_list                 shift and go to state 23
+    key_value                      shift and go to state 24
+
+state 19
+
+    (14) export_stmt -> EXPORT STRING .
+
+    BLOCK           reduce using rule 14 (export_stmt -> EXPORT STRING .)
+    ADD             reduce using rule 14 (export_stmt -> EXPORT STRING .)
+    PRINT           reduce using rule 14 (export_stmt -> EXPORT STRING .)
+    MINE            reduce using rule 14 (export_stmt -> EXPORT STRING .)
+    EXPORT          reduce using rule 14 (export_stmt -> EXPORT STRING .)
+    RUN             reduce using rule 14 (export_stmt -> EXPORT STRING .)
+    $end            reduce using rule 14 (export_stmt -> EXPORT STRING .)
+
+
+state 20
+
+    (10) block_stmt -> BLOCK LBRACE attr_list . RBRACE
+    (17) attr_list -> attr_list . COMMA attr
+
+    RBRACE          shift and go to state 26
+    COMMA           shift and go to state 27
+
+
+state 21
+
+    (16) attr_list -> attr .
+
+    RBRACE          reduce using rule 16 (attr_list -> attr .)
+    COMMA           reduce using rule 16 (attr_list -> attr .)
+
+
+state 22
+
+    (18) attr -> ID . COLON value
+
+    COLON           shift and go to state 28
+
+
+state 23
+
+    (11) add_stmt -> ADD LBRACE key_value_list . RBRACE
+    (20) key_value_list -> key_value_list . COMMA key_value
+
+    RBRACE          shift and go to state 29
+    COMMA           shift and go to state 30
+
+
+state 24
+
+    (19) key_value_list -> key_value .
+
+    RBRACE          reduce using rule 19 (key_value_list -> key_value .)
+    COMMA           reduce using rule 19 (key_value_list -> key_value .)
+
+
+state 25
+
+    (21) key_value -> STRING . COLON value
+
+    COLON           shift and go to state 31
+
+
+state 26
+
+    (10) block_stmt -> BLOCK LBRACE attr_list RBRACE .
+
+    BLOCK           reduce using rule 10 (block_stmt -> BLOCK LBRACE attr_list RBRACE .)
+    ADD             reduce using rule 10 (block_stmt -> BLOCK LBRACE attr_list RBRACE .)
+    PRINT           reduce using rule 10 (block_stmt -> BLOCK LBRACE attr_list RBRACE .)
+    MINE            reduce using rule 10 (block_stmt -> BLOCK LBRACE attr_list RBRACE .)
+    EXPORT          reduce using rule 10 (block_stmt -> BLOCK LBRACE attr_list RBRACE .)
+    RUN             reduce using rule 10 (block_stmt -> BLOCK LBRACE attr_list RBRACE .)
+    $end            reduce using rule 10 (block_stmt -> BLOCK LBRACE attr_list RBRACE .)
+
+
+state 27
+
+    (17) attr_list -> attr_list COMMA . attr
+    (18) attr -> . ID COLON value
+
+    ID              shift and go to state 22
+
+    attr                           shift and go to state 32
+
+state 28
+
+    (18) attr -> ID COLON . value
+    (22) value -> . STRING
+    (23) value -> . NUMBER
+    (24) value -> . LBRACE key_value_list RBRACE
+
+    STRING          shift and go to state 34
+    NUMBER          shift and go to state 35
+    LBRACE          shift and go to state 36
+
+    value                          shift and go to state 33
+
+state 29
+
+    (11) add_stmt -> ADD LBRACE key_value_list RBRACE .
+
+    BLOCK           reduce using rule 11 (add_stmt -> ADD LBRACE key_value_list RBRACE .)
+    ADD             reduce using rule 11 (add_stmt -> ADD LBRACE key_value_list RBRACE .)
+    PRINT           reduce using rule 11 (add_stmt -> ADD LBRACE key_value_list RBRACE .)
+    MINE            reduce using rule 11 (add_stmt -> ADD LBRACE key_value_list RBRACE .)
+    EXPORT          reduce using rule 11 (add_stmt -> ADD LBRACE key_value_list RBRACE .)
+    RUN             reduce using rule 11 (add_stmt -> ADD LBRACE key_value_list RBRACE .)
+    $end            reduce using rule 11 (add_stmt -> ADD LBRACE key_value_list RBRACE .)
+
+
+state 30
+
+    (20) key_value_list -> key_value_list COMMA . key_value
+    (21) key_value -> . STRING COLON value
+
+    STRING          shift and go to state 25
+
+    key_value                      shift and go to state 37
+
+state 31
+
+    (21) key_value -> STRING COLON . value
+    (22) value -> . STRING
+    (23) value -> . NUMBER
+    (24) value -> . LBRACE key_value_list RBRACE
+
+    STRING          shift and go to state 34
+    NUMBER          shift and go to state 35
+    LBRACE          shift and go to state 36
+
+    value                          shift and go to state 38
+
+state 32
+
+    (17) attr_list -> attr_list COMMA attr .
+
+    RBRACE          reduce using rule 17 (attr_list -> attr_list COMMA attr .)
+    COMMA           reduce using rule 17 (attr_list -> attr_list COMMA attr .)
+
+
+state 33
+
+    (18) attr -> ID COLON value .
+
+    RBRACE          reduce using rule 18 (attr -> ID COLON value .)
+    COMMA           reduce using rule 18 (attr -> ID COLON value .)
+
+
+state 34
+
+    (22) value -> STRING .
+
+    RBRACE          reduce using rule 22 (value -> STRING .)
+    COMMA           reduce using rule 22 (value -> STRING .)
+
+
+state 35
+
+    (23) value -> NUMBER .
+
+    RBRACE          reduce using rule 23 (value -> NUMBER .)
+    COMMA           reduce using rule 23 (value -> NUMBER .)
+
+
+state 36
+
+    (24) value -> LBRACE . key_value_list RBRACE
+    (19) key_value_list -> . key_value
+    (20) key_value_list -> . key_value_list COMMA key_value
+    (21) key_value -> . STRING COLON value
+
+    STRING          shift and go to state 25
+
+    key_value_list                 shift and go to state 39
+    key_value                      shift and go to state 24
+
+state 37
+
+    (20) key_value_list -> key_value_list COMMA key_value .
+
+    RBRACE          reduce using rule 20 (key_value_list -> key_value_list COMMA key_value .)
+    COMMA           reduce using rule 20 (key_value_list -> key_value_list COMMA key_value .)
+
+
+state 38
+
+    (21) key_value -> STRING COLON value .
+
+    RBRACE          reduce using rule 21 (key_value -> STRING COLON value .)
+    COMMA           reduce using rule 21 (key_value -> STRING COLON value .)
+
+
+state 39
+
+    (24) value -> LBRACE key_value_list . RBRACE
+    (20) key_value_list -> key_value_list . COMMA key_value
+
+    RBRACE          shift and go to state 40
+    COMMA           shift and go to state 30
+
+
+state 40
+
+    (24) value -> LBRACE key_value_list RBRACE .
+
+    RBRACE          reduce using rule 24 (value -> LBRACE key_value_list RBRACE .)
+    COMMA           reduce using rule 24 (value -> LBRACE key_value_list RBRACE .)
+
